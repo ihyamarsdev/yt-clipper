@@ -1,0 +1,83 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      API_HOST: ${API_HOST:-0.0.0.0}
+      API_PORT: ${API_PORT:-8000}
+      CLIP_STORAGE_ROOT: ${CLIP_STORAGE_ROOT:-/app/data}
+      CLIP_OUTPUT_ROOT: ${CLIP_OUTPUT_ROOT:-/app/data/output}
+      CLIP_RETENTION_MINUTES: ${CLIP_RETENTION_MINUTES:-30}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      CHATGPT_OAUTH_AUTH_FILE: ${CHATGPT_OAUTH_AUTH_FILE:-/app/data/chatgpt-oauth.json}
+      CHATGPT_OAUTH_MODEL: ${CHATGPT_OAUTH_MODEL:-gpt-5.1-codex-mini}
+      CHATGPT_OAUTH_REDIRECT_URI: ${CHATGPT_OAUTH_REDIRECT_URI:-http://localhost:8000/ai/oauth/callback}
+      CHATGPT_OAUTH_CLIENT_ID: ${CHATGPT_OAUTH_CLIENT_ID:-app_EMoamEEZ73f0CkXaXp7hrann}
+      CHATGPT_OAUTH_ORIGINATOR: ${CHATGPT_OAUTH_ORIGINATOR:-opencode}
+      OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-http://rustfs:9000}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-rustfsadmin}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-rustfsadmin}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-yt-clipper}
+      OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-us-east-1}
+      OBJECT_STORAGE_PUBLIC_BASE_URL: ${OBJECT_STORAGE_PUBLIC_BASE_URL:-}
+    ports:
+      - "8000:8000"
+      - "1455:8000"
+    volumes:
+      - media_storage:${CLIP_STORAGE_ROOT:-/app/data}
+    depends_on:
+      - rustfs
+      - worker
+
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    environment:
+      CLIP_STORAGE_ROOT: ${CLIP_STORAGE_ROOT:-/app/data}
+      CLIP_OUTPUT_ROOT: ${CLIP_OUTPUT_ROOT:-/app/data/output}
+      CLIP_RETENTION_MINUTES: ${CLIP_RETENTION_MINUTES:-30}
+      CLEANUP_SWEEP_INTERVAL_SECONDS: ${CLEANUP_SWEEP_INTERVAL_SECONDS:-300}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-http://rustfs:9000}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-rustfsadmin}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-rustfsadmin}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-yt-clipper}
+      OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-us-east-1}
+      OBJECT_STORAGE_PUBLIC_BASE_URL: ${OBJECT_STORAGE_PUBLIC_BASE_URL:-}
+    volumes:
+      - media_storage:${CLIP_STORAGE_ROOT:-/app/data}
+    depends_on:
+      - rustfs
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-rustfsadmin}
+      RUSTFS_VOLUMES: /data/rustfs0,/data/rustfs1,/data/rustfs2,/data/rustfs3
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfs_data:/data
+
+volumes:
+  media_storage:
+  rustfs_data:

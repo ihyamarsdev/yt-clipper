@@ -1,0 +1,19 @@
+{
+  "include": [
+    "backend/src",
+    "worker/src",
+    "backend/tests",
+    "worker/tests"
+  ],
+  "venvPath": ".",
+  "reportMissingImports": true,
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "backend/src",
+        "worker/src"
+      ]
+    }
+  ]
+}

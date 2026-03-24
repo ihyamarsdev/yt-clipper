@@ -1,0 +1,38 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local storage and generated artifacts
+containers/media-storage/tmp/
+containers/media-storage/output/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.turbo/
+*.tsbuildinfo
+temp/youtube-transcript-api
