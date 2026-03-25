@@ -1,6 +1,5 @@
-FROM node:22-bookworm-slim AS node-runtime
-
-FROM python:3.11-slim
+# Alpine-based Python backend
+FROM python:3.11-alpine
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -8,17 +7,29 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app/backend
 
-RUN apt-get update \
-    && apt-get install --no-install-recommends -y ffmpeg \
-    && rm -rf /var/lib/apt/lists/*
+# Install runtime dependencies only
+RUN apk add --no-cache \
+    ffmpeg \
+    libressl \
+    libffi \
+    zlib \
+    libjpeg-turbo \
+    musl
 
-COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
-
+# Copy application code
 COPY backend/pyproject.toml ./pyproject.toml
 COPY backend/src ./src
 
+# Install Python dependencies
 RUN pip install --upgrade pip \
     && pip install ".[media]"
+
+# Create non-root user for security
+RUN addgroup -g 1001 -S appgroup && \
+    adduser -u 1001 -S appuser -G appgroup && \
+    chown -R appuser:appgroup /app/backend
+
+USER appuser
 
 EXPOSE 8000
 

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, i-initial-scale=1.0" name="viewport"/>
+<title>Queue - Kinetic Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#a078ff",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-container": "#3f2300",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "surface-dim": "#131313",
+                        "on-secondary-container": "#5c0000",
+                        "surface-tint": "#d0bcff",
+                        "on-primary-fixed-variant": "#5516be",
+                        "tertiary-fixed": "#ffdcbb",
+                        "background": "#131313",
+                        "on-secondary-fixed-variant": "#930100",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#393939",
+                        "secondary-fixed": "#ffdad4",
+                        "surface-variant": "#353534",
+                        "inverse-primary": "#6d3bd7",
+                        "primary-fixed": "#e9ddff",
+                        "tertiary-container": "#ca801e",
+                        "on-error": "#690005",
+                        "secondary-container": "#ff5540",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#23005c",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#d0bcff",
+                        "on-tertiary-fixed": "#2c1700",
+                        "surface-container": "#201f1f",
+                        "outline": "#958ea0",
+                        "on-secondary-fixed": "#410000",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e5e2e1",
+                        "outline-variant": "#494454",
+                        "on-secondary": "#690100",
+                        "on-primary": "#3c0091",
+                        "secondary": "#ffb4a8",
+                        "on-primary-container": "#340080",
+                        "on-tertiary": "#482900",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#d0bcff",
+                        "tertiary": "#ffb869"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.75rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col h-screen w-64 border-r border-[#d0bcff]/15 bg-[#131313] dark:bg-[#131313] shadow-2xl z-50">
+<div class="p-8">
+<h1 class="text-xl font-bold text-[#d0bcff] tracking-tighter font-headline mb-1">Kinetic Editor</h1>
+<p class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem] text-on-surface-variant">The Digital Curator</p>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem]">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">movie_filter</span>
+<span class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem]">Video Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#d0bcff] bg-[#d0bcff]/10 font-bold" href="#">
+<span class="material-symbols-outlined">hourglass_empty</span>
+<span class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem]">Queue</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem]">Credits</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem]">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 scale-102 transition-transform duration-400">
+<span class="material-symbols-outlined">add</span>
+<span>New Project</span>
+</button>
+</div>
+<div class="p-6 flex items-center gap-3 border-t border-outline-variant/15">
+<div class="h-10 w-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="User profile avatar icon circular" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkhX2TqkEKoRido_DoVuyhsUZd5wS5Tlri-OiZEXhn1FSul3CWJ47VhwBrxfQvpEEQf6R-34R2ANLvtSSzy7l6C_esgESafXgybBkijHEXcIF6sbwsnARqVGcRP-grRMHj4pdeozBQMhMzSLegrzdPC2kQYG9cu30WH4opnhhuepWohwBloSj3XsnVMMRy-_UyCLv37C_uC9ykfECasHguLlpO7KAlayl6lxebNjqIdkKgPwi9lN6qM1yceLp2-7IXBnDFmCNAXtU"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Alex Curator</span>
+<span class="text-[0.6875rem] text-on-surface-variant">Pro Plan</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-10 h-16 w-full bg-[#131313]/60 backdrop-blur-xl">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary/40 text-on-surface placeholder:text-outline" placeholder="Search active jobs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#e5e2e1]/80 hover:text-[#d0bcff] transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 h-2 w-2 bg-secondary rounded-full"></span>
+</button>
+<button class="text-[#e5e2e1]/80 hover:text-[#d0bcff] transition-all">
+<span class="material-symbols-outlined">bolt</span>
+</button>
+</div>
+</header>
+<div class="p-10 space-y-12">
+<!-- Page Header -->
+<section class="flex justify-between items-end">
+<div class="space-y-2">
+<h2 class="text-5xl font-bold font-headline tracking-tighter text-on-surface">Active Queue</h2>
+<p class="text-on-surface-variant max-w-md">Monitoring intelligence-driven processing for viral content generation.</p>
+</div>
+<div class="flex items-center gap-6 glass-card px-6 py-4 rounded-xl border border-outline-variant/10">
+<div class="flex flex-col items-end">
+<span class="font-['Space_Grotesk'] text-[0.6875rem] tracking-widest uppercase text-on-surface-variant">Auto-Resume</span>
+<span class="text-xs text-primary font-bold">System Active</span>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary/20">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-primary transition"></span>
+</button>
+</div>
+</section>
+<!-- Jobs Bento Grid -->
+<section class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Active Job 1 (Priority) -->
+<div class="xl:col-span-2 glass-card rounded-lg overflow-hidden group hover:scale-[1.01] transition-transform duration-500 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row h-full">
+<div class="relative w-full md:w-80 h-48 md:h-auto overflow-hidden">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="Vibrant YouTube video thumbnail with bright colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGnQDNNNB_860W5ezwyQNzR6mkhY_6j_Xnk1zF_qjWWntnaexfQiHd1E5s4YeuhpHHaQD3u653XYXbdKTGJSWq_yE27xl7jKno5CctlnOqOQrnbCmpRCPONQ5LDfE9e-CnNjNPh5wNiHUGOqlWVg99_pTGzQCNKQd-BmS-a0v2ZPKkq9BFZ_dm0cm0RrywaNJVjCSdNuPNIW-FL6CiTvexYeUoNs8Nt1IBFiOl7YY8OO0bwXuspHUZt3cazwGxQ5k_jokhoTjDbLc"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 bg-surface-container-lowest/80 backdrop-blur-md px-3 py-1 rounded text-[0.6875rem] font-bold tracking-wider text-primary">04:22</div>
+</div>
+<div class="flex-1 p-8 flex flex-col justify-between space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Modern Architecture Tour: Brutalism Reborn</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">link</span>
+                                        youtube.com/watch?v=dQw4w9WgXcQ
+                                    </p>
+</div>
+<div class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[0.6875rem] font-bold uppercase tracking-widest">Processing</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-sm">
+<span class="font-bold text-on-surface">Smart Cropping</span>
+<span class="text-on-surface-variant">74% Complete</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[74%] rounded-full shadow-[0_0_12px_rgba(208,188,255,0.4)]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/15">
+<div class="flex gap-8">
+<div>
+<p class="text-[0.625rem] uppercase tracking-widest text-on-surface-variant mb-1">Time Remaining</p>
+<p class="text-sm font-headline font-bold">~ 2m 14s</p>
+</div>
+<div>
+<p class="text-[0.625rem] uppercase tracking-widest text-on-surface-variant mb-1">Viral Potential</p>
+<p class="text-sm font-headline font-bold text-secondary">High (88%)</p>
+</div>
+</div>
+<button class="flex items-center gap-2 text-error hover:bg-error/10 px-4 py-2 rounded-lg transition-colors text-sm font-bold">
+<span class="material-symbols-outlined text-lg">cancel</span>
+                                    Cancel
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats/Summary Card -->
+<div class="bg-surface-container-low rounded-lg p-8 flex flex-col justify-between border border-outline-variant/10">
+<div class="space-y-6">
+<h4 class="font-headline text-lg font-bold">Queue Insights</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-4 rounded-lg">
+<span class="material-symbols-outlined text-primary mb-2">view_in_ar</span>
+<p class="text-2xl font-headline font-bold">12</p>
+<p class="text-[0.6875rem] text-on-surface-variant uppercase tracking-wide">Jobs Queued</p>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg">
+<span class="material-symbols-outlined text-secondary mb-2">speed</span>
+<p class="text-2xl font-headline font-bold">1.4x</p>
+<p class="text-[0.6875rem] text-on-surface-variant uppercase tracking-wide">Avg Speed</p>
+</div>
+</div>
+</div>
+<div class="mt-8 bg-primary/5 p-4 rounded-xl border border-primary/10">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+<span class="text-sm font-bold text-primary">AI Optimization</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">System is currently prioritizing landscape-to-vertical conversions for YouTube Shorts.</p>
+</div>
+</div>
+<!-- Job 2 -->
+<div class="glass-card rounded-lg p-6 space-y-6 border border-outline-variant/10 hover:bg-surface-container-high/40 transition-colors">
+<div class="flex gap-4">
+<img alt="Job Thumbnail" class="h-20 w-32 object-cover rounded shadow-lg" data-alt="Code editor background for tech tutorial video" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzPaB1upGjBEq1kAc46FybciAVr42Fsda279Pgs-AoIfhUXbMrz-pdGca1KmW5B9pxk5Ike8q0TDCrEgr99u2kDPQ-CQ7LrK25LGuM5MozUsYbMUgsv7DfFz_H8hMc99ulaXVZyRhzZdP0X7f2abzXGOZaMfgwHXKygZgqtr9vyC4mese8bETcBgUlqPrbli_8AcQe5bcQ3bYjbIpaiYqYKvl3xIpIoCj7SPFEiOs8zOfXCLv3khFPjzZWOZ9rGWes_DT1g4r5ioA"/>
+<div class="flex-1 min-w-0">
+<h5 class="font-bold text-sm text-on-surface truncate">Full Stack Dev Roadmap 2024</h5>
+<div class="mt-2 inline-flex items-center gap-2 px-2 py-0.5 rounded bg-surface-container-highest text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Transcribing</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[0.6875rem]">
+<span class="text-on-surface-variant">42% • Analyzing Audio</span>
+<span class="text-on-surface-variant">Est. 5m</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[42%] rounded-full opacity-80"></div>
+</div>
+</div>
+<button class="w-full text-center text-xs font-bold text-outline hover:text-error transition-colors pt-2 border-t border-outline-variant/10">
+                        Stop Processing
+                    </button>
+</div>
+<!-- Job 3 -->
+<div class="glass-card rounded-lg p-6 space-y-6 border border-outline-variant/10 hover:bg-surface-container-high/40 transition-colors">
+<div class="flex gap-4">
+<img alt="Job Thumbnail" class="h-20 w-32 object-cover rounded shadow-lg" data-alt="Cinematic movie theatre background for trailer clip" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwtKQdNqViAFqtXe7PdK14-B_ylnVPxvYOsdTS2opg744EadhCQaR2UrVY8T_083oEtk8qb8pjsl1lnMaJ8xloHT5_KZstdj44hkez2hCvITQSsk3Tw0_MRXy1ZrTd0WmHY5XY7gpEcNOHhpVrftUvTHRcxM5KS50ecCqnB5UhNhaQb1We1Ldlnd7C3PrW-8oIjQnVOh6cDALsgZ1xpCHD_zFktmjckcVgkiQwAZXGr6m0CRD_yrAS1sOMGYvijZ0Jc6QixJWPQ_g"/>
+<div class="flex-1 min-w-0">
+<h5 class="font-bold text-sm text-on-surface truncate">Cyberpunk 2077: Phantom Liberty Clips</h5>
+<div class="mt-2 inline-flex items-center gap-2 px-2 py-0.5 rounded bg-surface-container-highest text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Detecting Highlights</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[0.6875rem]">
+<span class="text-on-surface-variant">12% • Scoping Peaks</span>
+<span class="text-on-surface-variant">Est. 12m</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[12%] rounded-full opacity-80"></div>
+</div>
+</div>
+<button class="w-full text-center text-xs font-bold text-outline hover:text-error transition-colors pt-2 border-t border-outline-variant/10">
+                        Stop Processing
+                    </button>
+</div>
+<!-- Job 4 (Paused) -->
+<div class="bg-surface-container-lowest/50 rounded-lg p-6 space-y-6 border border-outline-variant/5 group">
+<div class="flex gap-4 opacity-50 grayscale group-hover:grayscale-0 transition-all">
+<img alt="Job Thumbnail" class="h-20 w-32 object-cover rounded shadow-lg" data-alt="Stock market charts and financial data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcSPWCg2CX2pdaQ5RXJaX3dQAJ24vhFvx1gnhAjcLKeiPvdEWZv0zrBekxPfdVQ8qghMYImFQJ3-Tvohf6WDCTEAcuMDXNh9RRUcgpnsrjha1qyQi9824Quiu5bt__ZGwFLJw_Ogmqdi-ntSmZkBc9heiji6AtzxbrP_rVQ89aSXen2pHVoUNMFsbnV4WYjbsyYSyRhxzU2FU8WtpqgORezOaWG5oHezbS1pHZk_-C8PkoQyGIVYjyk5XBNBJrbrI7ID0p_wRa-wg"/>
+<div class="flex-1 min-w-0">
+<h5 class="font-bold text-sm text-on-surface truncate">Macro Economics Masterclass</h5>
+<div class="mt-2 inline-flex items-center gap-2 px-2 py-0.5 rounded bg-surface-variant text-[10px] text-outline font-bold uppercase tracking-widest">Paused</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/10">
+<p class="text-[0.625rem] text-on-surface-variant uppercase tracking-widest">Waiting for resources</p>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform">play_circle</button>
+</div>
+</div>
+</section>
+<!-- Bottom Spacer -->
+<div class="h-20"></div>
+</div>
+</main>
+<!-- Global Floating Action -->
+<button class="fixed bottom-10 right-10 h-16 w-16 bg-primary rounded-full shadow-[0_0_30px_rgba(208,188,255,0.4)] flex items-center justify-center text-on-primary group hover:scale-110 transition-all duration-300 z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-20 bg-surface-container-highest px-4 py-2 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-outline-variant/20">Add Video to Queue</span>
+</button>
+</body></html>

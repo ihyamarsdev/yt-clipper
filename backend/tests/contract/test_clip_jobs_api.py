@@ -10,8 +10,8 @@ from infrastructure.media.transcript_fetcher import (
 from interfaces.http.app import create_app
 
 
-def test_create_clip_job_rejects_invalid_payload() -> None:
-    client = TestClient(create_app())
+def test_create_clip_job_rejects_invalid_payload(auth_headers, app_with_auth) -> None:
+    client = TestClient(app_with_auth)
 
     response = client.post(
         "/clip-jobs",
@@ -20,20 +20,21 @@ def test_create_clip_job_rejects_invalid_payload() -> None:
             "startTimeSeconds": 0,
             "endTimeSeconds": 400,
         },
+        headers=auth_headers,
     )
 
     assert response.status_code == 400
 
 
-def test_download_requires_existing_ready_job() -> None:
+def test_download_requires_existing_ready_job(auth_headers) -> None:
     client = TestClient(create_app())
 
-    response = client.get("/clip-jobs/non-existent/download")
+    response = client.get("/clip-jobs/non-existent/download", headers=auth_headers)
 
     assert response.status_code in {404, 409}
 
 
-def test_create_clip_job_accepts_matching_source_video_id() -> None:
+def test_create_clip_job_accepts_matching_source_video_id(auth_headers) -> None:
     client = TestClient(create_app())
 
     response = client.post(
@@ -44,6 +45,7 @@ def test_create_clip_job_accepts_matching_source_video_id() -> None:
             "startTimeSeconds": 0,
             "endTimeSeconds": 30,
         },
+        headers=auth_headers,
     )
 
     assert response.status_code == 202
@@ -51,7 +53,7 @@ def test_create_clip_job_accepts_matching_source_video_id() -> None:
     assert payload["sourceVideoId"] == "dQw4w9WgXcQ"
 
 
-def test_create_clip_job_rejects_mismatched_source_video_id() -> None:
+def test_create_clip_job_rejects_mismatched_source_video_id(auth_headers) -> None:
     client = TestClient(create_app())
 
     response = client.post(
@@ -62,13 +64,14 @@ def test_create_clip_job_rejects_mismatched_source_video_id() -> None:
             "startTimeSeconds": 0,
             "endTimeSeconds": 30,
         },
+        headers=auth_headers,
     )
 
     assert response.status_code == 400
     assert "does not match" in response.json()["detail"]["message"]
 
 
-def test_auto_clip_requires_ai_configuration(monkeypatch) -> None:
+def test_auto_clip_requires_ai_configuration(monkeypatch, auth_headers) -> None:
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
     client = TestClient(create_app())
@@ -76,13 +79,14 @@ def test_auto_clip_requires_ai_configuration(monkeypatch) -> None:
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 503
     assert "CHATGPT_OAUTH_AUTH_FILE" in response.json()["detail"]
 
 
-def test_auto_clip_mentions_openai_key_when_captions_are_missing(monkeypatch) -> None:
+def test_auto_clip_mentions_openai_key_when_captions_are_missing(monkeypatch, auth_headers) -> None:
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
 
@@ -105,13 +109,16 @@ def test_auto_clip_mentions_openai_key_when_captions_are_missing(monkeypatch) ->
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 422
     assert "requires OPENAI_API_KEY" in response.json()["detail"]
 
 
-def test_auto_clip_returns_502_when_audio_transcription_fallback_fails(monkeypatch) -> None:
+def test_auto_clip_returns_502_when_audio_transcription_fallback_fails(
+    monkeypatch, auth_headers
+) -> None:
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
 
@@ -134,13 +141,16 @@ def test_auto_clip_returns_502_when_audio_transcription_fallback_fails(monkeypat
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 502
     assert "Audio transcription fallback failed" in response.json()["detail"]
 
 
-def test_auto_clip_returns_503_when_youtube_rate_limits_transcript_fetch(monkeypatch) -> None:
+def test_auto_clip_returns_503_when_youtube_rate_limits_transcript_fetch(
+    monkeypatch, auth_headers
+) -> None:
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
 
@@ -163,13 +173,16 @@ def test_auto_clip_returns_503_when_youtube_rate_limits_transcript_fetch(monkeyp
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 503
     assert "temporarily rate limited" in response.json()["detail"]
 
 
-def test_auto_clip_returns_200_when_fetcher_provides_post_fallback_segments(monkeypatch) -> None:
+def test_auto_clip_returns_200_when_fetcher_provides_post_fallback_segments(
+    monkeypatch, auth_headers
+) -> None:
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
 
@@ -202,6 +215,7 @@ def test_auto_clip_returns_200_when_fetcher_provides_post_fallback_segments(monk
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 200
@@ -214,6 +228,7 @@ def test_auto_clip_returns_200_when_fetcher_provides_post_fallback_segments(monk
 
 def test_auto_clip_returns_503_when_subtitle_and_audio_paths_are_both_rate_limited(
     monkeypatch,
+    auth_headers,
 ) -> None:
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
@@ -237,13 +252,14 @@ def test_auto_clip_returns_503_when_subtitle_and_audio_paths_are_both_rate_limit
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 503
     assert "temporarily rate limited" in response.json()["detail"]
 
 
-def test_auto_clip_passes_requested_clip_count(monkeypatch) -> None:
+def test_auto_clip_passes_requested_clip_count(monkeypatch, auth_headers) -> None:
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
 
@@ -274,6 +290,7 @@ def test_auto_clip_passes_requested_clip_count(monkeypatch) -> None:
     response = client.post(
         "/auto-clip/analyze",
         json={"sourceUrl": "https://www.youtube.com/watch?v=abc123", "clipCount": 5},
+        headers=auth_headers,
     )
 
     assert response.status_code == 200

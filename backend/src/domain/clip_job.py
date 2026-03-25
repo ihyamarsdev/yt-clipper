@@ -19,11 +19,13 @@ class ClipJob:
     end_time_seconds: int
     duration_seconds: int
     status: JobStatus
+    progress_percentage: int = 0
     source_video_id: str | None = None
     source_cache_status: str | None = None
     failure_code: FailureCode | None = None
     failure_message: str | None = None
     retryable: bool | None = None
+    subtitle_enabled: bool = False
     submitted_at: datetime = field(default_factory=utc_now)
     updated_at: datetime = field(default_factory=utc_now)
     expires_at: datetime | None = None
@@ -35,6 +37,8 @@ class ClipJob:
             raise ValueError("end_time_seconds must be greater than start_time_seconds")
         if self.duration_seconds <= 0 or self.duration_seconds > 300:
             raise ValueError("duration_seconds must be between 1 and 300")
+        if self.progress_percentage < 0 or self.progress_percentage > 100:
+            raise ValueError("progress_percentage must be between 0 and 100")
 
 
 @dataclass(slots=True)

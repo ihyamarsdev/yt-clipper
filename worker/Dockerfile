@@ -1,25 +1,39 @@
-FROM node:22-bookworm-slim AS node-runtime
+FROM golang:1.21-alpine AS builder
 
-FROM python:3.11-slim
+RUN apk add --no-cache git
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app:/app/backend/src:/app/worker/src \
-    PIP_NO_CACHE_DIR=1
+WORKDIR /build
 
-WORKDIR /app/worker
+COPY go.mod ./
+RUN go mod download
 
-RUN apt-get update \
-    && apt-get install --no-install-recommends -y ffmpeg \
-    && rm -rf /var/lib/apt/lists/*
+COPY . .
 
-COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+RUN CGO_ENABLED=0 GOOS=linux go build -o worker ./cmd/worker
 
-COPY backend/pyproject.toml /app/backend/pyproject.toml
-COPY backend/src /app/backend/src
-COPY worker/src /app/worker/src
+FROM alpine:3.19
 
-RUN pip install --upgrade pip \
-    && pip install "/app/backend[media]"
+RUN apk add --no-cache \
+    ffmpeg \
+    python3 \
+    py3-pip \
+    nodejs \
+    ca-certificates \
+    && pip3 install --no-cache-dir --break-system-packages yt-dlp youtube-transcript-api
 
-CMD ["python", "src/jobs/clip_worker.py"]
+WORKDIR /app
+
+COPY --from=builder /build/worker /app/worker
+COPY scripts/fetch_subtitles.py /app/fetch_subtitles.py
+
+RUN mkdir -p /app/data /app/data/output
+
+ENV CLIP_STORAGE_ROOT=/app/data \
+    CLIP_OUTPUT_ROOT=/app/data/output \
+    CLIP_RETENTION_MINUTES=30 \
+    DRAGONFLY_ADDR=dragonfly:6379 \
+    YTDLP_JS_RUNTIME=node \
+    WORKER_CONCURRENCY=2 \
+    LOG_LEVEL=INFO
+
+ENTRYPOINT ["/app/worker"]

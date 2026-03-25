@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .clip_jobs import ClipJobStatusSnapshot, ClipJobService
+from .clip_jobs import ClipJobService, ClipJobStatusSnapshot
 
 
 @dataclass(slots=True)

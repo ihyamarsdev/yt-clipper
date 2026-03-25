@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic Editor | Video Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#ff5540",
+              "on-tertiary-container": "#3f2300",
+              "primary-fixed-dim": "#d0bcff",
+              "surface-variant": "#353534",
+              "on-primary-container": "#340080",
+              "surface-container": "#201f1f",
+              "on-primary": "#3c0091",
+              "on-secondary-fixed": "#410000",
+              "on-surface-variant": "#cbc3d7",
+              "primary": "#d0bcff",
+              "surface-container-high": "#2a2a2a",
+              "tertiary-fixed-dim": "#ffb869",
+              "on-tertiary-fixed-variant": "#673d00",
+              "secondary-fixed-dim": "#ffb4a8",
+              "surface-container-low": "#1c1b1b",
+              "on-primary-fixed": "#23005c",
+              "tertiary": "#ffb869",
+              "on-background": "#e5e2e1",
+              "error": "#ffb4ab",
+              "outline": "#958ea0",
+              "on-tertiary": "#482900",
+              "on-error-container": "#ffdad6",
+              "tertiary-container": "#ca801e",
+              "surface-tint": "#d0bcff",
+              "error-container": "#93000a",
+              "primary-container": "#a078ff",
+              "on-error": "#690005",
+              "surface-dim": "#131313",
+              "primary-fixed": "#e9ddff",
+              "on-secondary-container": "#5c0000",
+              "inverse-primary": "#6d3bd7",
+              "on-surface": "#e5e2e1",
+              "surface-container-lowest": "#0e0e0e",
+              "on-tertiary-fixed": "#2c1700",
+              "on-secondary-fixed-variant": "#930100",
+              "background": "#131313",
+              "secondary-fixed": "#ffdad4",
+              "tertiary-fixed": "#ffdcbb",
+              "surface-container-highest": "#353534",
+              "secondary": "#ffb4a8",
+              "on-secondary": "#690100",
+              "inverse-on-surface": "#313030",
+              "surface-bright": "#393939",
+              "inverse-surface": "#e5e2e1",
+              "on-primary-fixed-variant": "#5516be",
+              "outline-variant": "#494454",
+              "surface": "#131313"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .video-gradient-overlay {
+            background: linear-gradient(to top, rgba(19, 19, 19, 0.8) 0%, transparent 100%);
+        }
+        .waveform-bar {
+            width: 2px;
+            background-color: #d0bcff;
+            opacity: 0.3;
+        }
+        .waveform-bar.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Sidebar Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col h-screen w-64 border-r border-[#d0bcff]/15 bg-[#131313] z-[60]">
+<div class="p-8">
+<h1 class="text-xl font-bold text-[#d0bcff] tracking-tighter font-headline">Kinetic Editor</h1>
+<p class="font-['Space_Grotesk'] tracking-wide uppercase text-[0.6875rem] text-[#e5e2e1]/40 mt-1">The Digital Curator</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-headline tracking-wide uppercase text-[0.6875rem]">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#d0bcff] bg-[#d0bcff]/10 font-bold" href="#">
+<span class="material-symbols-outlined">movie_filter</span>
+<span class="font-headline tracking-wide uppercase text-[0.6875rem]">Video Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">hourglass_empty</span>
+<span class="font-headline tracking-wide uppercase text-[0.6875rem]">Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-headline tracking-wide uppercase text-[0.6875rem]">Credits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#e5e2e1]/60 hover:text-[#e5e2e1] hover:bg-[#d0bcff]/5 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-headline tracking-wide uppercase text-[0.6875rem]">Settings</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full bg-primary text-on-primary py-4 px-6 rounded-xl font-headline font-bold uppercase tracking-widest text-[0.6875rem] hover:opacity-90 transition-opacity">
+                New Project
+            </button>
+</div>
+</aside>
+<!-- Top Header Shell -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-8 h-16 w-full ml-64 bg-[#131313]/60 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bolt</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Minimalist abstract portrait of a user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1ZC4RBMs6sQkFkGvMFgZeYbzWqkxztpRrSb6gn7zrmj6FRNuYZCakVZadeZ6kql4KqQGp05OIqTMhjHiMTzNvXoa5cQB_BdkzywzGVV-9Gv7OBCEdHGuEDsYSSa4Z-5eKrv19usnsCNAZ18bvPIWkLwFp39TpGMQxsq_SOzXotKMae6oNnZ8wl-7-x2X44FRC1vs6Z-GrAigxcVSjVXBUFg-f4H0jsl1o5hdJKn6DxP5VUYmP-R1SlSS98BnL_A5W134SoXgqC4"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 p-8 min-h-[calc(100vh-64px)]">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 text-on-surface-variant/60 font-headline uppercase text-[0.6875rem] tracking-widest">
+<a class="hover:text-primary" href="#">Video Management</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-on-surface">Modern Architecture Trends 2024</span>
+</nav>
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Video Player & Timeline -->
+<div class="col-span-12 xl:col-span-8 space-y-8">
+<!-- Video Player Container -->
+<section class="relative aspect-video bg-surface-container-lowest rounded-xl overflow-hidden shadow-2xl group">
+<img alt="Video Preview" class="w-full h-full object-cover opacity-80" data-alt="Cinematic shot of a modern glass skyscraper reflecting the sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBACB2Gi-P_YdZthMgNWSVV07FrQFfiRaM8VFvCiIMFC-J_iJXxhv2UBDlI-19z9lURI4bYJuXk47wakm4PtTOZ-liSVUxhHdM91t3ArLESnKOFg3mvW1sNOytLfht13E95rXQJZ13T5jrj-ceji15pOBRx_SeAxzmbBDxUkXQ39jnfJx_2dNZoWnWFBsIDfXO83i8IJTlqP2jOScvayApXNvoZ7C_FOcywJI252sC2201y26qvPBA0ogL5wMKS-SDYi-4vTHn3TJY"/>
+<!-- Safe Zone Overlay (Vertical Video) -->
+<div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[31.25%] border-x border-primary/20 bg-primary/5 pointer-events-none flex flex-col justify-between items-center py-4">
+<span class="text-[0.625rem] text-primary/40 font-headline uppercase">9:16 Safe Zone</span>
+</div>
+<!-- Player Controls Overlay -->
+<div class="absolute inset-0 flex flex-col justify-end p-6 video-gradient-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-4">
+<button class="text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">skip_next</span>
+</button>
+<div class="text-sm font-label text-on-surface/80">02:45 / 12:00</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">aspect_ratio</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Editor -->
+<section class="bg-surface-container-low rounded-xl p-6 relative">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline text-on-surface uppercase text-xs tracking-widest">Sequence Timeline</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-highest rounded-lg text-xs hover:bg-primary/20 transition-colors">Zoom In</button>
+<button class="px-3 py-1 bg-surface-container-highest rounded-lg text-xs hover:bg-primary/20 transition-colors">Zoom Out</button>
+</div>
+</div>
+<!-- Main Track -->
+<div class="relative h-24 bg-surface-container-highest rounded-lg mb-4 overflow-hidden">
+<!-- Waveform Mockup -->
+<div class="absolute inset-0 flex items-end gap-[2px] px-2 py-4">
+<!-- JS loop logic for bars simplified to HTML items -->
+<div class="waveform-bar h-[40%]"></div><div class="waveform-bar h-[60%]"></div><div class="waveform-bar h-[30%]"></div><div class="waveform-bar h-[80%]"></div><div class="waveform-bar h-[90%] active"></div><div class="waveform-bar h-[70%] active"></div><div class="waveform-bar h-[50%] active"></div><div class="waveform-bar h-[85%] active"></div><div class="waveform-bar h-[40%] active"></div><div class="waveform-bar h-[20%]"></div><div class="waveform-bar h-[50%]"></div><div class="waveform-bar h-[75%]"></div><div class="waveform-bar h-[90%]"></div><div class="waveform-bar h-[30%]"></div><div class="waveform-bar h-[60%]"></div><div class="waveform-bar h-[45%]"></div><div class="waveform-bar h-[80%]"></div><div class="waveform-bar h-[25%]"></div><div class="waveform-bar h-[55%]"></div><div class="waveform-bar h-[70%]"></div><div class="waveform-bar h-[40%]"></div><div class="waveform-bar h-[60%]"></div><div class="waveform-bar h-[30%]"></div><div class="waveform-bar h-[80%]"></div><div class="waveform-bar h-[90%]"></div><div class="waveform-bar h-[70%]"></div><div class="waveform-bar h-[50%]"></div><div class="waveform-bar h-[85%]"></div><div class="waveform-bar h-[40%]"></div><div class="waveform-bar h-[20%]"></div><div class="waveform-bar h-[50%]"></div><div class="waveform-bar h-[75%]"></div><div class="waveform-bar h-[90%]"></div><div class="waveform-bar h-[30%]"></div><div class="waveform-bar h-[60%]"></div><div class="waveform-bar h-[45%]"></div><div class="waveform-bar h-[80%]"></div><div class="waveform-bar h-[25%]"></div><div class="waveform-bar h-[55%]"></div><div class="waveform-bar h-[70%]"></div>
+</div>
+<!-- Range Selector -->
+<div class="absolute top-0 left-[20%] right-[50%] bottom-0 bg-primary/10 border-x-4 border-primary z-10">
+<div class="absolute inset-y-0 left-0 w-1 bg-primary flex items-center justify-center -translate-x-full">
+<div class="w-4 h-8 bg-primary rounded-l-md cursor-ew-resize flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xs">drag_indicator</span>
+</div>
+</div>
+<div class="absolute inset-y-0 right-0 w-1 bg-primary flex items-center justify-center translate-x-full">
+<div class="w-4 h-8 bg-primary rounded-r-md cursor-ew-resize flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xs">drag_indicator</span>
+</div>
+</div>
+</div>
+<!-- Current Time Indicator -->
+<div class="absolute inset-y-0 left-[35%] w-[2px] bg-secondary z-20">
+<div class="absolute top-0 -translate-x-1/2 w-3 h-3 bg-secondary rotate-45"></div>
+</div>
+</div>
+<div class="flex justify-between text-[0.625rem] font-label text-on-surface-variant tracking-tighter">
+<span>00:00</span>
+<span>02:00</span>
+<span>04:00</span>
+<span>06:00</span>
+<span>08:00</span>
+<span>10:00</span>
+<span>12:00</span>
+</div>
+</section>
+</div>
+<!-- Right Column: AI Clips & Subtitles -->
+<div class="col-span-12 xl:col-span-4 space-y-8">
+<!-- AI Clips Sidebar -->
+<section class="glass-panel rounded-xl p-6 border border-white/5">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline text-lg uppercase tracking-tight">AI Viral Hits</h2>
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-[0.625rem] font-bold uppercase tracking-widest">Pro Detected</span>
+</div>
+<div class="space-y-4 max-h-[480px] overflow-y-auto pr-2 custom-scrollbar">
+<!-- Clip Card 1 -->
+<div class="group bg-surface-container-highest p-3 rounded-xl hover:scale-102 transition-transform duration-400">
+<div class="relative rounded-lg overflow-hidden mb-3 aspect-video">
+<img alt="Clip 1" class="w-full h-full object-cover" data-alt="Close up of a minimalist white villa terrace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB29ChLXMJ6JAYzmI7xGqeE5qxMiQBSzldWAKoER45mQC5tRz79sdzZuVZetpDtHUaWqrI-2Nvi-lxDxonlHj8anDYBMB_qrG4ROnhRNfAnY_MOndJPPE-TgHiT0EekE8dFWcxPPgkTI1-3RqvbgSZ77sGGF6D0wN_j34HGN-guJMarUhJyJ5vYaj_xFHSUzLyMVTEkHq9h6SuUNBrcaMH7309ozgnFYcaDuylrAN2NB07QKPoBvjBSTPn4ZPsypxkCqAYqBBa5xik"/>
+<span class="absolute bottom-2 right-2 bg-black/60 px-2 py-0.5 rounded text-[0.625rem] font-label">0:45</span>
+<span class="absolute top-2 left-2 bg-primary text-on-primary px-2 py-0.5 rounded-full text-[0.625rem] font-bold">94% Viral</span>
+</div>
+<h4 class="font-headline text-sm mb-3">The Future of Minimalism</h4>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-low text-[0.625rem] font-headline uppercase tracking-widest py-2 rounded-lg hover:bg-primary hover:text-on-primary transition-all">Edit Subtitles</button>
+<button class="p-2 bg-surface-container-low rounded-lg hover:text-secondary"><span class="material-symbols-outlined text-sm">download</span></button>
+<button class="p-2 bg-surface-container-low rounded-lg hover:text-primary"><span class="material-symbols-outlined text-sm">share</span></button>
+</div>
+</div>
+<!-- Clip Card 2 -->
+<div class="group bg-surface-container-low p-3 rounded-xl hover:scale-102 transition-transform duration-400 opacity-80 hover:opacity-100">
+<div class="relative rounded-lg overflow-hidden mb-3 aspect-video">
+<img alt="Clip 2" class="w-full h-full object-cover" data-alt="Modern house interior with large wooden staircase" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgYy9zqV-2vNgp3XAkwNdfJC4I_PxIP6QNJPZQCSdvEAq4ipL-QuberNfbwM987a-p4qIjhsWwI8A36UHpSJy5bnQFxQc0tphFOyxOvBEvyvOHJY525-c64h7TS7JvpI7ykYZRqtsXSymCOXBMHSJpaOTUVjJJRt1Mi_ERqg7cm3pXzq6GGB2bg42jO2Dyvw6Ooy_vjgSoH_rsR_tb3oe2mln3D0syArdMuRXM0W5iat-qQNg3YZ8NcDsQkDejb2s21UFGNdZw3Mc"/>
+<span class="absolute bottom-2 right-2 bg-black/60 px-2 py-0.5 rounded text-[0.625rem] font-label">0:32</span>
+<span class="absolute top-2 left-2 bg-primary/40 text-on-primary px-2 py-0.5 rounded-full text-[0.625rem] font-bold">88% Viral</span>
+</div>
+<h4 class="font-headline text-sm mb-3">Wooden Textures &amp; Lighting</h4>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-highest text-[0.625rem] font-headline uppercase tracking-widest py-2 rounded-lg hover:bg-primary transition-all">Edit Subtitles</button>
+<button class="p-2 bg-surface-container-highest rounded-lg hover:text-secondary"><span class="material-symbols-outlined text-sm">download</span></button>
+<button class="p-2 bg-surface-container-highest rounded-lg hover:text-primary"><span class="material-symbols-outlined text-sm">share</span></button>
+</div>
+</div>
+<!-- Clip Card 3 -->
+<div class="group bg-surface-container-low p-3 rounded-xl hover:scale-102 transition-transform duration-400 opacity-80 hover:opacity-100">
+<div class="relative rounded-lg overflow-hidden mb-3 aspect-video">
+<img alt="Clip 3" class="w-full h-full object-cover" data-alt="Aerial view of a contemporary luxury residence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9yRNg8DpbsECm5-m1yzwlFqn-BNOA8udETog97azbhWAnoyHjYM1lVSehldQ4woHKbDnGD9f8dGzlzFDq7ykwI27wcFbZ1dxnpagpJWPMG12gK4v9ChQkvUIgOudZTbzICHlqNJI6CDLR6kj2yCWFZF-_3ajHhBRYPTrBO_VaAXGy0ldnhDPK80ukhy_Gh9iocrv2wJx-Tm7aWzqQYmgG-dUa2QnXs_DFtyTO1feKb50YioVrakoMaqQNpxCyHRoH7SLrJPVUnCc"/>
+<span class="absolute bottom-2 right-2 bg-black/60 px-2 py-0.5 rounded text-[0.625rem] font-label">1:15</span>
+<span class="absolute top-2 left-2 bg-primary/40 text-on-primary px-2 py-0.5 rounded-full text-[0.625rem] font-bold">82% Viral</span>
+</div>
+<h4 class="font-headline text-sm mb-3">Sustainable Living Paradigms</h4>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-highest text-[0.625rem] font-headline uppercase tracking-widest py-2 rounded-lg hover:bg-primary transition-all">Edit Subtitles</button>
+<button class="p-2 bg-surface-container-highest rounded-lg hover:text-secondary"><span class="material-symbols-outlined text-sm">download</span></button>
+<button class="p-2 bg-surface-container-highest rounded-lg hover:text-primary"><span class="material-symbols-outlined text-sm">share</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Subtitle Editor Panel -->
+<section class="glass-panel rounded-xl p-6 border border-white/5">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline text-lg uppercase tracking-tight">Transcript</h2>
+<button class="text-primary text-xs font-bold uppercase tracking-widest">Apply Style</button>
+</div>
+<div class="space-y-6 max-h-[300px] overflow-y-auto pr-2">
+<div class="flex gap-4">
+<span class="text-[0.625rem] font-label text-primary pt-1">00:45</span>
+<p class="text-sm text-on-surface/80 leading-relaxed border-b border-white/5 pb-2 cursor-pointer hover:text-on-surface">Minimalism isn't about what you lack, it's about making space for what truly matters.</p>
+</div>
+<div class="flex gap-4">
+<span class="text-[0.625rem] font-label text-on-surface-variant pt-1">00:52</span>
+<p class="text-sm text-on-surface/80 leading-relaxed border-b border-white/5 pb-2 cursor-pointer hover:text-on-surface">In 2024, architecture is shifting towards organic materials and invisible tech integration.</p>
+</div>
+<div class="flex gap-4">
+<span class="text-[0.625rem] font-label text-on-surface-variant pt-1">01:04</span>
+<p class="text-sm text-on-surface/80 leading-relaxed border-b border-white/5 pb-2 cursor-pointer hover:text-on-surface">Notice how the glass panels here merge the living room with the outdoor garden seamlessly.</p>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[0.625rem] font-headline uppercase tracking-widest text-on-surface-variant">Caption Style</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-xs text-on-surface focus:ring-primary">
+<option>Viral Bold</option>
+<option>Elegant Script</option>
+<option>Technical Mono</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[0.625rem] font-headline uppercase tracking-widest text-on-surface-variant">Color Theme</label>
+<div class="flex gap-2">
+<button class="w-6 h-6 rounded-full bg-primary"></button>
+<button class="w-6 h-6 rounded-full bg-secondary"></button>
+<button class="w-6 h-6 rounded-full bg-tertiary"></button>
+<button class="w-6 h-6 rounded-full bg-white"></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

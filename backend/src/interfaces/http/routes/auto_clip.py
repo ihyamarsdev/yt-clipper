@@ -2,22 +2,24 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import APIRouter, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 from application.services.highlight_analyzer import HighlightAnalyzer, WhamHighlightAnalyzer
+from domain.user import User
 from infrastructure.media.transcript_fetcher import (
     AudioTranscriptionError,
     TranscriptFetcher,
     TranscriptRateLimitError,
 )
+from interfaces.http.dependencies import get_current_active_user
 
 router = APIRouter(prefix="/auto-clip", tags=["auto-clip"])
 logger = logging.getLogger("yt_clipper.auto_clip")
 
 
 class AnalyzeRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
     source_url: HttpUrl = Field(alias="sourceUrl")
     clip_count: int = Field(default=3, alias="clipCount", ge=1, le=5)
 
@@ -47,7 +49,11 @@ def get_highlight_analyzer(request: Request) -> HighlightAnalyzer | WhamHighligh
 
 
 @router.post("/analyze", response_model=AnalyzeResponse)
-async def analyze_video(request_body: AnalyzeRequest, request: Request) -> AnalyzeResponse:
+async def analyze_video(
+    request: Request,
+    req: AnalyzeRequest,
+    current_user: User = Depends(get_current_active_user),
+) -> AnalyzeResponse:
     fetcher = get_transcript_fetcher(request)
     analyzer = get_highlight_analyzer(request)
     if analyzer is None:
@@ -60,7 +66,7 @@ async def analyze_video(request_body: AnalyzeRequest, request: Request) -> Analy
         )
 
     try:
-        segments, metadata = await fetcher.fetch(str(request_body.source_url))
+        segments, metadata = await fetcher.fetch(str(req.source_url))
     except TranscriptRateLimitError as exc:
         logger.warning("Transcript retrieval rate-limited: %s", exc)
         raise HTTPException(
@@ -95,7 +101,7 @@ async def analyze_video(request_body: AnalyzeRequest, request: Request) -> Analy
         )
 
     try:
-        recommendations = await analyzer.analyze(segments, metadata, request_body.clip_count)
+        recommendations = await analyzer.analyze(segments, metadata, req.clip_count)
     except Exception as exc:
         logger.warning("AI analysis failed: %s", exc)
         raise HTTPException(
@@ -116,6 +122,6 @@ async def analyze_video(request_body: AnalyzeRequest, request: Request) -> Analy
                 durationSeconds=r.end_seconds - r.start_seconds,
                 reason=r.reason,
             )
-            for r in recommendations[: request_body.clip_count]
+            for r in recommendations[: req.clip_count]
         ],
     )

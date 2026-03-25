@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-
 MAX_CLIP_DURATION_SECONDS = 300
 
 

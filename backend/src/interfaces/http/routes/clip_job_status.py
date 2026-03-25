@@ -6,7 +6,6 @@ from application.services.clip_job_status import ClipJobStatusService
 from application.services.clip_jobs import ClipJobNotFoundError
 from interfaces.http.routes.clip_jobs import to_clip_job_response
 
-
 router = APIRouter(prefix="/clip-jobs", tags=["clip-jobs"])
 
 
@@ -15,7 +14,10 @@ def get_clip_job_status_service(request: Request) -> ClipJobStatusService:
 
 
 @router.get("/{job_id}")
-async def get_clip_job_status(job_id: str, request: Request):
+async def get_clip_job_status(
+    job_id: str,
+    request: Request,
+):
     service = get_clip_job_status_service(request)
     try:
         snapshot = await service.get_status(job_id)

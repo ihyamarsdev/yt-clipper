@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from urllib.parse import parse_qs, urlparse
 
-
 SUPPORTED_HOSTS = {"youtube.com", "www.youtube.com", "youtu.be"}
 
 

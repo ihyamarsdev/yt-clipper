@@ -23,6 +23,7 @@ class CreateClipJobCommand:
     start_time_seconds: int
     end_time_seconds: int
     source_video_id: str | None = None
+    subtitle_enabled: bool = False
 
 
 @dataclass(slots=True)
@@ -89,6 +90,7 @@ class InMemoryClipJobService:
             status=JobStatus.QUEUED,
             source_video_id=validated_source.video_id,
             source_cache_status="hit" if source_video is not None else "miss",
+            subtitle_enabled=command.subtitle_enabled,
             submitted_at=now,
             updated_at=now,
             expires_at=paths.expires_at,

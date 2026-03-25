@@ -8,12 +8,12 @@ from domain.job_status import FailureCode, JobStatus
 
 
 class CreateClipJobRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
     source_url: HttpUrl = Field(alias="sourceUrl")
     source_video_id: str | None = Field(default=None, alias="sourceVideoId")
     start_time_seconds: int = Field(alias="startTimeSeconds", ge=0)
     end_time_seconds: int = Field(alias="endTimeSeconds", ge=1)
+    subtitle_enabled: bool = Field(default=False, alias="subtitleEnabled")
 
 
 class ClipJobResponse(BaseModel):
@@ -27,6 +27,8 @@ class ClipJobResponse(BaseModel):
     start_time_seconds: int = Field(alias="startTimeSeconds")
     end_time_seconds: int = Field(alias="endTimeSeconds")
     duration_seconds: int = Field(alias="durationSeconds", le=300)
+    progress_percentage: int = Field(default=0, alias="progressPercentage", ge=0, le=100)
+    subtitle_enabled: bool = Field(default=False, alias="subtitleEnabled")
     failure_code: FailureCode | None = Field(default=None, alias="failureCode")
     failure_message: str | None = Field(default=None, alias="failureMessage")
     retryable: bool | None = None

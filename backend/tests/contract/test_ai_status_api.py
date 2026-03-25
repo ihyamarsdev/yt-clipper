@@ -7,11 +7,11 @@ from fastapi.testclient import TestClient
 from interfaces.http.app import create_app
 
 
-def test_ai_status_reports_disabled_without_credentials(monkeypatch) -> None:
+def test_ai_status_reports_disabled_without_credentials(monkeypatch, app_with_auth) -> None:
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("CHATGPT_OAUTH_AUTH_FILE", raising=False)
 
-    client = TestClient(create_app())
+    client = TestClient(app_with_auth)
     response = client.get("/ai/status")
 
     assert response.status_code == 200

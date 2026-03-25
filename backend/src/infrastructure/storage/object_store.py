@@ -71,6 +71,16 @@ class ObjectStore:
             else:
                 raise
 
+    def file_exists(self, object_key: str) -> bool:
+        try:
+            self._client.head_object(Bucket=self._settings.bucket_name, Key=object_key)
+            return True
+        except ClientError as e:
+            error_code = e.response.get("Error", {}).get("Code", "")
+            if error_code in ("NoSuchKey", "404", "InvalidArgument"):
+                return False
+            raise
+
     def iter_file_chunks(self, object_key: str, chunk_size: int = 1024 * 1024) -> Iterator[bytes]:
         response = self._client.get_object(Bucket=self._settings.bucket_name, Key=object_key)
         body = response["Body"]
